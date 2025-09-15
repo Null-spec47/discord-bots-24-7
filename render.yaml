@@ -1,0 +1,23 @@
+version: 2
+services:
+  - type: worker
+    name: discord-bots-24-7
+    env: node
+    plan: starter  # $7/month for 24/7 hosting
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BOT1_TOKEN
+        sync: false  # Add manually in Render dashboard
+      - key: BOT2_TOKEN
+        sync: false
+      - key: BOT3_TOKEN
+        sync: false
+      - key: BOT4_TOKEN
+        sync: false
+      - key: BOT5_TOKEN
+        sync: false
+      - key: BOT6_TOKEN
+        sync: false

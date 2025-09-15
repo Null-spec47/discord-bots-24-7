@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Explorer - Explore India's Hidden Gems</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #e74c3c;                          
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+
+        * {
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4e393f0f-2f9f-4ba7-81d3-5ca2cfd3c4af.png') center/cover no-repeat;
+            min-height: 70vh;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .destination-card:hover .destination-img {
+            transform: scale(1.05);
+        }
+
+        .search-box {
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .search-box:hover {
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .search-box:focus-within {
+            box-shadow: 0 8px 35px rgba(59, 130, 246, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .testimonial-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+        }
+
+        .footer-link:hover {
+            color: var(--secondary) !important;
+        }
+
+        /* Login Modal Animation */
+        .login-modal {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="#" class="text-2xl font-bold text-blue-600 flex items-center">
+                    <i class="fas fa-map-marked-alt mr-2"></i>
+                    Pocket Explorer
+                </a>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
+                <a href="#destinations" class="text-gray-700 hover:text-blue-600">Destinations</a>
+                <a href="#services" class="text-gray-700 hover:text-blue-600">Services</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-blue-600">Reviews</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="login-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Sign In</button>
+                <button class="md:hidden text-gray-700" id="menu-toggle">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white w-full px-4 py-2" id="mobile-menu">
+            <a href="#" class="block py-2 text-gray-700 hover:text-blue-600">Home</a>
+            <a href="#destinations" class="block py-2 text-gray-700 hover:text-blue-600">Destinations</a>
+            <a href="#services" class="block py-2 text-gray-700 hover:text-blue-600">Services</a>
+            <a href="#testimonials" class="block py-2 text-gray-700 hover:text-blue-600">Reviews</a>
+            <a href="#contact" class="block py-2 text-gray-700 hover:text-blue-600">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section flex items-center justify-center text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Discover Incredible India</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Explore the diverse cultures, landscapes, and experiences across India's beautiful states</p>
+            
+            <!-- Search Box -->
+            <div class="search-box bg-white rounded-full p-2 max-w-2xl mx-auto shadow-lg border border-gray-200">
+                <div class="flex items-center">
+                    <div class="flex-1 px-4">
+                        <input type="text" id="destination" placeholder="Search destinations..." class="w-full p-3 bg-transparent text-gray-800 placeholder-gray-500 border-none outline-none text-lg">
+                    </div>
+                    <button class="bg-gray-600 text-white p-3 rounded-full hover:bg-gray-700 transition duration-200 mr-1">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular States Section -->
+    <section id="destinations" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Explore by State</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">India's states offer unique cultural experiences and breathtaking landscapes. Discover your next adventure.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <!-- State Cards -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b65d781c-1cf0-4b8b-9bc8-e34ca39f8d54.png" alt="Rajasthan's golden desert landscape with camel riders at sunset" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Rajasthan</h3>
+                        <p class="text-gray-600 text-sm">Land of Kings & Deserts</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6b98fa38-0784-4e74-81fd-076ec86c33b6.png" alt="Kerala's serene backwaters with traditional houseboats floating amidst lush greenery" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Kerala</h3>
+                        <p class="text-gray-600 text-sm">God's Own Country</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b2f773a5-f183-4ad9-8c34-8994abb0e88d.png" alt="Goa's pristine beaches with palm trees and golden sand meeting turquoise waters" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Goa</h3>
+                        <p class="text-gray-600 text-sm">Beach Paradise</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/57cb8d4a-cedc-4b87-adcf-e2b97fa13dd4.png" alt="Himalayan mountains in Himachal Pradesh with snow-capped peaks and pine forests" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Himachal</h3>
+                        <p class="text-gray-600 text-sm">Land of Snow</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0087003b-8f27-4bb0-9541-54167b851ec3.png" alt="Taj Mahal in Uttar Pradesh with Mughal architecture and beautiful gardens" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Uttar Pradesh</h3>
+                        <p class="text-gray-600 text-sm">Heritage Heartland</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/994bd5a2-07dc-48a9-bc48-2bfbf9e9235d.png" alt="Tamil Nadu's ancient temples with intricate stone carvings and towering gopurams" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Tamil Nadu</h3>
+                        <p class="text-gray-600 text-sm">Temple Wonderland</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
+                    View All States <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Destinations -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Featured Destinations</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">Handpicked places that showcase the best of India's diversity</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Destination 1 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md destination-card">
+                    <div class="relative overflow-hidden h-60">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6eb4f4f0-5cfb-4a8d-bffe-97e3a5b3bf41.png" alt="Dal Lake in Srinagar with houseboats and snow-capped Himalayan mountains in the background" class="w-full h-full object-cover destination-img">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            Popular
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-bold text-xl mb-1">Srinagar, Jammu & Kashmir</h3>
+                            <div class="flex items-center text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <span class="ml-1 text-gray-700 font-bold">4.8</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Venice of the East with beautiful houseboats</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                <span>670 km from Delhi</span>
+                            </div>
+                            <button class="text-blue-600 font-bold hover:text-blue-800">
+                                Explore <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Destination 2 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md destination-card">
+                    <div class="relative overflow-hidden h-60">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/57586d4e-71f0-4a36-8b3e-2b35ea6628fd.png" alt="Udaipur's Lake Pichola showing the Lake Palace and City Palace with Aravalli hills" class="w-full h-full object-cover destination-img">
+                        <div class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            Romantic
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-bold text-xl mb-1">Udaipur, Rajasthan</h3>
+                            <div class="flex items-center text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <span class="ml-1 text-gray-700 font-bold">4.7</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">City of Lakes with royal palaces</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                <span>400 km from Jaipur</span>
+                            </div>
+                            <button class="text-blue-600 font-bold hover:text-blue-800">
+                                Explore <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Destination 3 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md destination-card">
+                    <div class="relative overflow-hidden h-60">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/150b2dce-dc2f-49b3-a689-d1cd8d04c0a1.png" alt="Tea plantations in Munnar showing lush green hills with misty mountain backdrop" class="w-full h-full object-cover destination-img">
+                        <div class="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            Adventure
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-bold text-xl mb-1">Munnar, Kerala</h3>
+                            <div class="flex items-center text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <span class="ml-1 text-gray-700 font-bold">4.9</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Rolling tea gardens in Western Ghats</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                <span>130 km from Kochi</span>
+                            </div>
+                            <button class="text-blue-600 font-bold hover:text-blue-800">
+                                Explore <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Travel Services</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">Everything you need for a perfect trip across India</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg card-hover">
+                    <div class="category-icon bg-blue-100 text-blue-600 mx-auto mb-4">
+                        <i class="fas fa-hotel text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Hotels & Stays</h3>
+                    <p class="text-gray-600 mb-4">From luxury resorts to budget homestays, find your perfect accommodation.</p>
+                    <a href="#" class="text-blue-600 font-bold hover:text-blue-800">
+                        Browse Hotels <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg card-hover">
+                    <div class="category-icon bg-green-100 text-green-600 mx-auto mb-4">
+                        <i class="fas fa-utensils text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Restaurants</h3>
+                    <p class="text-gray-600 mb-4">Discover authentic local cuisine and international dining options.</p>
+                    <a href="#" class="text-blue-600 font-bold hover:text-blue-800">
+                        Find Restaurants <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg card-hover">
+                    <div class="category-icon bg-purple-100 text-purple-600 mx-auto mb-4">
+                        <i class="fas fa-car text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Vehicle Rentals</h3>
+                    <p class="text-gray-600 mb-4">Self-drive cars, bikes, and chauffeur-driven vehicles for your convenience.</p>
+                    <a href="#" class="text-blue-600 font-bold hover:text-blue-800">
+                        Rent Vehicles <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg card-hover">
+                    <div class="category-icon bg-yellow-100 text-yellow-600 mx-auto mb-4">
+                        <i class="fas fa-map-marked-alt text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Tour Guides</h3>
+                    <p class="text-gray-600 mb-4">Local experts to show you hidden gems and share cultural insights.</p>
+                    <a href="#" class="text-blue-600 font-bold hover:text-blue-800">
+                        Hire Guides <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Curated Experiences</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">Handcrafted itineraries for different travel styles</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Recommendation 1 -->
+                <div class="relative rounded-xl overflow-hidden h-64 shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/49ebe08b-bcc6-42f3-ba18-cd8520609377.png" alt="Family enjoying beach vacation in Goa with kids building sandcastles" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-2">Family Getaways</h3>
+                        <p class="text-gray-200 mb-4">Kid-friendly destinations and activities</p>
+                        <button class="bg-white text-blue-600 px-4 py-2 rounded-lg w-fit">Explore</button>
+                    </div>
+                </div>
+                
+                <!-- Recommendation 2 -->
+                <div class="relative rounded-xl overflow-hidden h-64 shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/28d7dbd2-b0b0-48e2-a5b2-a9f1f1ec467f.png" alt="Adventure seekers trekking in Ladakh's rugged mountains with colorful prayer flags" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-2">Adventure Trails</h3>
+                        <p class="text-gray-200 mb-4">Thrilling experiences for adrenaline junkies</p>
+                        <button class="bg-white text-blue-600 px-4 py-2 rounded-lg w-fit">Explore</button>
+                    </div>
+                </div>
+                
+                <!-- Recommendation 3 -->
+                <div class="relative rounded-xl overflow-hidden h-64 shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/73a9e52f-b5b3-41dc-b3a4-f4678c56d948.png" alt="Couple enjoying romantic dinner by candlelight in Udaipur palace overlooking lake" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-2">Romantic Escapes</h3>
+                        <p class="text-gray-200 mb-4">Intimate experiences for couples</p>
+                        <button class="bg-white text-blue-600 px-4 py-2 rounded-lg w-fit">Explore</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <!-- Recommendation 4 -->
+                <div class="relative rounded-xl overflow-hidden h-64 shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4a56fd96-d63c-44e4-97f0-03959a18d72e.png" alt="Photographer capturing sunrise at Taj Mahal with misty morning ambiance" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-2">Photography Tours</h3>
+                        <p class="text-gray-200 mb-4">Capture India's most photogenic locations</p>
+                        <button class="bg-white text-blue-600 px-4 py-2 rounded-lg w-fit">Explore</button>
+                    </div>
+                </div>
+                
+                <!-- Recommendation 5 -->
+                <div class="relative rounded-xl overflow-hidden h-64 shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ca7fa122-74d3-410c-af90-48596b35d382.png" alt="Group practicing yoga at sunrise on Rishikesh beach with Ganges river in background" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-2">Wellness Retreats</h3>
+                        <p class="text-gray-200 mb-4">Rejuvenate with yoga and holistic healing</p>
+                        <button class="bg-white text-blue-600 px-4 py-2 rounded-lg w-fit">Explore</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Traveler Stories</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">What our explorers say about their experiences</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-start mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c806f32a-eefb-48f3-b37f-1f9ccf72488f.png" alt="Smiling middle-aged woman with short brown hair wearing sunglasses" class="testimonial-img rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Priya Sharma</h4>
+                            <div class="flex text-yellow-400 mb-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-gray-500 text-sm">Delhi | Solo Traveler</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Pocket Explorer helped me discover hidden gems in Rajasthan I would have never found on my own. The local guide recommendations were spot-on!"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-start mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/262e1caa-8f4c-4880-8e79-a8669247e919.png" alt="Young man with beard and casual shirt looking at camera with friendly expression" class="testimonial-img rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Rahul Mehta</h4>
+                            <div class="flex text-yellow-400 mb-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-gray-500 text-sm">Mumbai | Business Traveler</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"As someone who travels frequently for work, Pocket Explorer's hotel selection makes my stays comfortable and productive across different cities."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-start mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bfc7b3f8-2d44-467f-83ed-8ccbfb2e9444.png" alt="Elderly couple smiling with Himachal mountains in the background, wearing woolen clothes" class="testimonial-img rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">The Kapoors</h4>
+                            <div class="flex text-yellow-400 mb-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>        
+                            </div>
+                            <p class="text-gray-500 text-sm">Kolkata | Retired Couple</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"We've been using Pocket Explorer for our golden years travels. Their senior-friendly recommendations make our trips stress-free and enjoyable."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-blue-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Get Travel Inspiration</h2>
+            <p class="max-w-2xl mx-auto mb-8">Subscribe to our newsletter for monthly destination highlights, travel tips, and exclusive deals</p>
+            
+            <div class="max-w-md mx-auto">
+                <div class="flex">
+                    <input type="email" placeholder="Your email address" class="flex-grow p-3 rounded-l-lg focus:outline-none text-gray-900">
+                    <button class="bg-blue-800 px-6 py-3 rounded-r-lg hover:bg-blue-900">
+                        Subscribe <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </div>
+                <p class="text-blue-200 text-sm mt-2">We respect your privacy. Unsubscribe at any time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Need Help Planning?</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">Our travel experts are ready to assist you</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Information</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Our Office</h4>
+                                <p class="text-gray-600">103 Silver Plaza ,Gota,Ahmedabad 382424</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Call Us</h4>
+                                <p class="text-gray-600">+91 92651 96995(10AM - 7PM)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Email Us</h4>
+                                <p class="text-gray-600">hello@pocketexplorer.in</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold mb-2">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-blue-100 hover:text-blue-600">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-blue-100 hover:text-blue-600">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-blue-100 hover:text-blue-600">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-blue-100 hover:text-blue-600">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Send Us a Message</h3>
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-1">Name</label>
+                                <input type="text" id="name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-1">Email</label>
+                                <input type="email" id="email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-gray-700 mb-1">Subject</label>
+                            <input type="text" id="subject" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-1">Message</label>
+                            <textarea id="message" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-white font-bold text-xl mb-4 flex items-center">
+                        <i class="fas fa-map-marked-alt mr-2"></i>
+                        Pocket Explorer
+                    </h4>
+                    <p class="mb-6">Your trusted travel companion for exploring India's incredible diversity.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link hover:underline">Destinations</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Experiences</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Travel Guides</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Trip Ideas</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Travel Stories</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link hover:underline">Hotels</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Restaurants</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Vehicle Rentals</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Tour Packages</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Travel Insurance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link hover:underline">About Us</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Careers</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Press</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link hover:underline">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p>©️ 2023 Pocket Explorer. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-cc-visa"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-cc-mastercard"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-cc-paypal"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-cc-discover"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Create Your Account</h3>
+                    <button id="close-signup" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2" for="first-name">First Name</label>
+                            <input type="text" id="first-name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2" for="last-name">Last Name</label>
+                            <input type="text" id="last-name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2" for="signup-email">Email</label>
+                        <input type="email" id="signup-email" placeholder="your@email.com" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2" for="signup-password">Password</label>
+                        <input type="password" id="signup-password" placeholder="••••••••" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2" for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" placeholder="••••••••" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="terms" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                        <label for="terms" class="ml-2 block text-sm text-gray-700">
+                            I agree to the <a href="#" class="text-blue-600 hover:text-blue-800">Terms</a> and <a href="#" class="text-blue-600 hover:text-blue-800">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition duration-200">Create Account</button>
+                    <div class="text-center text-sm text-gray-600">
+                        Already have an account? <a href="#" id="signin-link" class="text-blue-600 hover:text-blue-800">Sign in</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Login to Pocket Explorer</h3>
+                    <button id="close-login" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2" for="login-email">Email</label>
+                        <input type="email" id="login-email" placeholder="your@email.com" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2" for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="remember" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                            <label for="remember" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                        </div>
+                        <a href="#" class="text-sm text-blue-600 hover:text-blue-800">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition duration-200">Login</button>
+                    <div class="text-center text-sm text-gray-600">
+                        Don't have an account? <a href="#" class="text-blue-600 hover:text-blue-800">Sign up</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Back to Top Button
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'block';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Simple Search Functionality
+        document.querySelector('.search-box button').addEventListener('click', function() {
+            const destination = document.getElementById('destination').value.trim();
+            
+            if (destination) {
+                alert(`Searching for "${destination}"`);
+                // Here you can add actual search functionality
+            } else {
+                alert('Please enter a search term');
+            }
+        });
+
+        // Add Enter key support for search
+        document.getElementById('destination').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-box button').click();
+            }
+        });
+
+        // Modal Toggle Functionality
+        function toggleModal(modalId, show) {
+            const modal = document.getElementById(modalId);
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Login/Signup Modal Functionality
+        const loginBtn = document.getElementById('login-btn');
+        const mobileLoginBtn = document.getElementById('mobile-login-btn');
+        const loginModal = document.getElementById('login-modal');
+        const closeLogin = document.getElementById('close-login');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Open login modal
+        loginBtn.addEventListener('click', () => {
+            loginModal.classList.remove('hidden');
+        });
+
+        mobileLoginBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            loginModal.classList.remove('hidden');
+        });
+
+        // Close login modal
+        closeLogin.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+        });
+
+        // Close modal when clicking outside
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.add('hidden');
+            }
+        });
+
+        // Signup Modal Elements
+        const signupModal = document.getElementById('signup-modal');
+        const closeSignup = document.getElementById('close-signup');
+        const signinLink = document.getElementById('signin-link');
+        
+        // Signup link click handler in login modal
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.textContent === 'Sign up') {
+                e.preventDefault();
+                toggleModal('login-modal', false);
+                toggleModal('signup-modal', true);
+            }
+        });
+
+        // Signin link click handler in signup modal
+        signinLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleModal('signup-modal', false);
+            toggleModal('login-modal', true);
+        });
+
+        // Close signup modal
+        closeSignup.addEventListener('click', () => {
+            toggleModal('signup-modal', false);
+        });
+
+        // Close signup modal when clicking outside
+        signupModal.addEventListener('click', (e) => {
+            if (e.target === signupModal) {
+                toggleModal('signup-modal', false);
+            }
+        });
+    </script>
+</body>
+</html>
